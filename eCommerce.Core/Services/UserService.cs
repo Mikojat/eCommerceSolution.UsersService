@@ -32,13 +32,7 @@ internal class UserService : IUserService
 
     public async Task<AuthenticationResponce?> Register(RegisterRequest registerRequest)
     {
-        ApplicationUser user = new ApplicationUser()
-        {
-            PersonName = registerRequest.PersonName,
-            Email = registerRequest.Email,
-            Password = registerRequest.Password,
-            Gender = registerRequest.Gender.ToString(),
-        };
+        ApplicationUser user = _mapper.Map<ApplicationUser>(registerRequest);
 
        ApplicationUser? registerUser =  await _userRepository.AddUser(user);
         if (registerUser == null)
