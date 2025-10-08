@@ -7,8 +7,8 @@ public class RegisterRequestValidation : AbstractValidator<RegisterRequest>
 {
     public RegisterRequestValidation()
     {
-        RuleFor(x => x.PersonName).NotEmpty().WithMessage("Person Name is required")
-            .Length(3, 50).WithMessage("Person Name should be 3 to 50 character long");
+        RuleFor(x => x.PersonName).NotEmpty().WithMessage("PersonName is required")
+            .Length(3, 50).WithMessage("PersonName should be 3 to 50 character long");
 
         RuleFor(e => e.Email).NotEmpty().WithMessage("Email is required")
             .EmailAddress().WithMessage("Invalid email address format");
